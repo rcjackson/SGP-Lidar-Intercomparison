@@ -1,0 +1,102 @@
+{
+  "instrument_info": {
+    "name": "PBL Height Best Estimate",
+    "type": "aux",
+    "instrument_class": "pblhtbeml",
+    "level": "c1",
+    "requires_corrections": false
+  },
+  "variables": {
+    "time": {
+      "name_in_file": "time",
+      "units": "sec"
+    },
+    "pbl_height_heffter_sonde": {
+      "name_in_file": "pbl_height_heffter_sonde",
+      "units": "m"
+    },
+    "qc_pbl_height_heffter_sonde": {
+      "name_in_file": "qc_pbl_height_heffter_sonde",
+      "units": "1"
+    },
+    "pbl_height_bulk_richardson_pt25_sonde": {
+      "name_in_file": "pbl_height_bulk_richardson_pt25_sonde",
+      "units": "m"
+    },
+    "qc_pbl_height_bulk_richardson_pt25_sonde": {
+      "name_in_file": "qc_pbl_height_bulk_richardson_pt25_sonde",
+      "units": "1"
+    },
+    "pbl_height_bulk_richardson_pt5_sonde": {
+      "name_in_file": "pbl_height_bulk_richardson_pt5_sonde",
+      "units": "m"
+    },
+    "qc_pbl_height_bulk_richardson_pt5_sonde": {
+      "name_in_file": "qc_pbl_height_bulk_richardson_pt5_sonde",
+      "units": "1"
+    },
+    "pbl_height_liu_liang_sonde": {
+      "name_in_file": "pbl_height_liu_liang_sonde",
+      "units": "m"
+    },
+    "qc_pbl_height_liu_liang_sonde": {
+      "name_in_file": "qc_pbl_height_liu_liang_sonde",
+      "units": "1"
+    },
+    "pbl_height_median_sonde": {
+      "name_in_file": "pbl_height_median_sonde",
+      "units": "m"
+    },
+    "pbl_height_ceil": {
+      "name_in_file": "pbl_height_ceil",
+      "units": "m"
+    },
+    "bl_height_1": {
+      "name_in_file": "bl_height_1",
+      "units": "m"
+    },
+    "bl_height_2": {
+      "name_in_file": "bl_height_2",
+      "units": "m"
+    },
+    "bl_height_3": {
+      "name_in_file": "bl_height_3",
+      "units": "m"
+    },
+    "pbl_height_dl": {
+      "name_in_file": "pbl_height_dl",
+      "units": "m"
+    },
+    "qc_pbl_height_dl": {
+      "name_in_file": "qc_pbl_height_dl",
+      "units": "1"
+    },
+    "pbl_height_thermo": {
+      "name_in_file": "pbl_height_thermo",
+      "units": "m"
+    },
+    "pbl_height_mpl": {
+      "name_in_file": "pbl_height_mpl",
+      "units": "m"
+    },
+    "qc_pbl_height_mpl": {
+      "name_in_file": "qc_pbl_height_mpl",
+      "units": "1"
+    },
+    "pblhtbeml_rf_cl": {
+      "name_in_file": "pblhtbeml_rf_cl",
+      "units": "m"
+    },
+    "pblhtbeml_rf": {
+      "name_in_file": "pblhtbeml_rf",
+      "units": "m"
+    },
+    "pblhtbeml_lightgbm": {
+      "name_in_file": "pblhtbeml_lightgbm",
+      "units": "m"
+    }
+  },
+  "coordinates": {
+    "time": "time"
+  }
+}

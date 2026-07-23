@@ -1,0 +1,418 @@
+class: pblhtbeml
+level: c1
+version: 1.1
+
+time = UNLIMITED
+
+base_time():int
+    string
+    long_name = Base time in Epoch
+    units = seconds since 1970-1-1 0:00:00 0:00
+    ancillary_variables = time_offset
+
+time_offset(time):double
+    long_name = Time offset from base_time
+    units
+    ancillary_variables = base_time
+
+time(time):double
+    long_name = Time offset from midnight
+    units
+    standard_name = time
+
+pbl_height_heffter_sonde(time):float
+    long_name = Planetary boundary layer height from sonde above mean sea level calculated using the Heffter (1980) method
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    valid_min:float
+    valid_max:float
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_heffter_sonde
+    comment = valid_min is site elevation; valid_max is site elevation plus 4000 m
+    source = pblhtsonde1mcfarl.c1:pbl_height_sonde
+
+qc_pbl_height_heffter_sonde(time):int
+    long_name = Quality check results on variable: Planetary boundary layer height from sonde above mean sea level calculated using the Heffter (1980) method
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_1_assessment = Bad
+    bit_2_description = Sonde does not have enough air_temp values; data value set to missing_value in output file.
+    bit_2_assessment = Bad
+    bit_3_description = Sonde does not reach minimum height of 1000 m; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+    bit_4_description = No sonde atm_pres values greater than 200 hPa; data value set to missing_value in output file.
+    bit_4_assessment = Bad
+    bit_5_description = Change of 30 degrees or more in sonde air_temp in first 10 seconds of sounding; data value set to missing_value in output file.
+    bit_5_assessment = Bad
+    bit_6_description = Sonde air_temp failed valid_min or valid_max check; data value set to missing_value in output file.
+    bit_6_assessment = Bad
+    bit_7_description = Sonde atm_pres value closest to the surface is not valid; data value set to missing_value in output file.
+    bit_7_assessment = Bad
+    bit_8_description = Value is greater than valid_max; data value set to missing_value in output file.
+    bit_8_assessment = Bad
+    bit_9_description = Algorithm failed; data value set to missing_value in output file.
+    bit_9_assessment = Bad
+    bit_10_description = Normally calculated PBL height was > 4 km or inversion layer used in calculation did not have a potential temperature difference > 2K.  PBL height set to height of maximum potential temperature gradient.
+    bit_10_assessment = Indeterminate
+
+pbl_height_bulk_richardson_pt25_sonde(time):float
+    long_name = Planetary boundary layer height from sonde above mean sea level calculated from bulk Richardson number using critical threshold of 0.25
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    valid_min:float
+    valid_max:float
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_bulk_richardson_pt25_sonde
+    comment = valid_min is site elevation; valid_max is site elevation plus 4000 m
+    source = pblhtsonde1mcfarl.c1:pbl_height_bulk_richardson_pt25
+
+qc_pbl_height_bulk_richardson_pt25_sonde(time):int
+    long_name = Quality check results on variable: Planetary boundary layer height from sonde above mean sea level calculated from bulk Richardson number using critical threshold of 0.25
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_1_assessment = Bad
+    bit_2_description = Sonde does not have enough air_temp values; data value set to missing_value in output file.
+    bit_2_assessment = Bad
+    bit_3_description = Sonde does not reach minimum height of 1000 m; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+    bit_4_description = No sonde atm_pres values greater than 200 hPa; data value set to missing_value in output file.
+    bit_4_assessment = Bad
+    bit_5_description = Change of 30 degrees or more in sonde air_temp in first 10 seconds of sounding; data value set to missing_value in output file.
+    bit_5_assessment = Bad
+    bit_6_description = Sonde air_temp failed valid_min or valid_max check; data value set to missing_value in output file.
+    bit_6_assessment = Bad
+    bit_7_description = In calculation, value of theta_ss less than 1; data value set to missing_value in output file.
+    bit_7_assessment = Bad
+    bit_8_description = Value is greater than valid_max; data value set to missing_value in output file.
+    bit_8_assessment = Bad
+    bit_9_description = Algorithm failed; data value set to missing_value in output file.
+    bit_9_assessment = Bad
+
+pbl_height_bulk_richardson_pt5_sonde(time):float
+    long_name = Planetary boundary layer height from sonde above mean sea level calculated from bulk Richardson number using critical threshold of 0.5
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    valid_min:float
+    valid_max:float
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_bulk_richardson_pt5_sonde
+    comment = valid_min is site elevation; valid_max is site elevation plus 4000 m
+    source = pblhtsonde1mcfarl.c1:pbl_height_bulk_richardson_pt5
+
+qc_pbl_height_bulk_richardson_pt5_sonde(time):int
+    long_name = Quality check results on variable: Planetary boundary layer height from sonde above mean sea level calculated from bulk Richardson number using critical threshold of 0.5
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_1_assessment = Bad
+    bit_2_description = Sonde does not have enough air_temp values; data value set to missing_value in output file.
+    bit_2_assessment = Bad
+    bit_3_description = Sonde does not reach minimum height of 1000 m; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+    bit_4_description = No sonde atm_pres values greater than 200 hPa; data value set to missing_value in output file.
+    bit_4_assessment = Bad
+    bit_5_description = Change of 30 degrees or more in sonde air_temp in first 10 seconds of sounding; data value set to missing_value in output file.
+    bit_5_assessment = Bad
+    bit_6_description = Sonde air_temp failed valid_min or valid_max check; data value set to missing_value in output file.
+    bit_6_assessment = Bad
+    bit_7_description = In calculation, value of theta_ss less than 1; data value set to missing_value in output file.
+    bit_7_assessment = Bad
+    bit_8_description = Value is greater than valid_max; data value set to missing_value in output file.
+    bit_8_assessment = Bad
+    bit_9_description = Algorithm failed; data value set to missing_value in output file.
+    bit_9_assessment = Bad
+
+pbl_height_liu_liang_sonde(time):float
+    long_name = Planetary boundary layer height from sonde above mean sea level calculated by Liu and Liang (2010) method
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    valid_min:float
+    valid_max:float
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_liu_liang_sonde
+    comment = valid_min is site elevation; valid_max is site elevation plus 4000 m
+    source = pblhtsonde1mcfarl.c1:pbl_height_liu_liang
+
+qc_pbl_height_liu_liang_sonde(time):int
+    long_name = Quality check results on variable: Planetary boundary layer height from sonde above mean sea level calculated by Liu and Liang (2010) method
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_1_assessment = Bad
+    bit_2_description = Sonde does not have enough air_temp values; data value set to missing_value in output file.
+    bit_2_assessment = Bad
+    bit_3_description = Sonde does not reach minimum height of 1000 m; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+    bit_4_description = No sonde atm_pres values greater than 200 hPa; data value set to missing_value in output file.
+    bit_4_assessment = Bad
+    bit_5_description = Change of 30 degrees or more in sonde air_temp in first 10 seconds of sounding; data value set to missing_value in output file.
+    bit_5_assessment = Bad
+    bit_6_description = Sonde air_temp failed valid_min or valid_max check; data value set to missing_value in output file.
+    bit_6_assessment = Bad
+    bit_7_description = In calculation, value of theta_ss less than 1; data value set to missing_value in output file.
+    bit_7_assessment = Bad
+    bit_8_description = Value is greater than valid_max; data value set to missing_value in output file.
+    bit_8_assessment = Bad
+    bit_9_description = Algorithm failed; data value set to missing_value in output file.
+    bit_9_assessment = Bad
+
+pbl_height_median_sonde(time):float
+    long_name = Median of the planetary boundary layer heights from sonde from the Heffter method, bulk Richardson number and Liu and Liang method using sonde data
+    units = m
+    missing_value:float = -9999
+    source = pblhtsonde1mcfarl.c1:pbl_height_bulk_richardson_pt5 pblhtsonde1mcfarl.c1:pbl_height_bulk_richardson_pt25 pblhtsonde1mcfarl.c1:pbl_height_heffter pblhtsonde1mcfarl.c1:pbl_height_liu_liang
+
+pbl_height_ceil(time):float*
+    long_name = Median value of the planetary boundary layer heights from ceilometer
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    missing_value:float = -9999
+    source = bl_height_1 bl_height_2 bl_height_3
+
+pbl_height_dl(time):float*
+    long_name = Planetary boundary layer height from doppler lidar
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_dl
+    source = pblhtdl.c1:pbl_height_dl
+
+qc_pbl_height_dl(time):int
+    long_name = Quality check results on variable: Planetary boundary layer height from doppler lidar
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = The ARSCL input data is not available and the cloud base height from Doppler Lidar data is less than 3 km.
+    bit_1_assessment = Indeterminate
+    bit_2_description = The algorithm detects deep convective cloud in ARSCL input data.
+    bit_2_assessment = Indeterminate
+    bit_3_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+
+pbl_height_thermo(time):float*
+    long_name = Planetary boundary layer height from combined Raman Lidar and TROPoe theta profiles
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    missing_value:float = -9999
+    source = pblhtthermo.c1:pbl_height_thermo
+
+pbl_height_mpl(time):float*
+    long_name = Instantaneous planetary boundary layer height from micropulse lidar
+    units = m
+    standard_name = atmosphere_boundary_layer_thickness
+    missing_value:float = -9999
+    ancillary_variables = qc_pbl_height_mpl
+    source = pblhtmpl1sawyerli.c1:pbl_height_haar
+
+qc_pbl_height_mpl(time):int
+    long_name = Quality check results on variable: Instantaneous planetary boundary layer height from micropulse lidar
+    units = 1
+    standard_name = quality_flag
+    description = This variable contains bit-packed integer values, where each bit represents a QC test on the data. Non-zero bits indicate the QC condition given in the description for those bits; a value of 0 (no bits set) indicates the data has not failed any QC tests.
+    flag_method = bit
+    bit_1_description = The cloud mask height does not meet the minimum threshold indicated in the configuration file, data value set to missing.
+    bit_1_assessment = Bad
+    bit_2_description = The ARSCL input data is not available and the cloud base is less than 3 km.
+    bit_2_assessment = Indeterminate
+    bit_3_description = Data value not available in input file; data value set to missing_value in output file.
+    bit_3_assessment = Bad
+    bit_4_description = The cloud mask height does not meet the maximum height threshold indicated in the configuration file, data value set to missing.
+    bit_4_assessment = Bad
+    bit_5_description = The cloud mask height does not meet the maximum height threshold indicated in the configuration file after calculating a linear fit, data value set to missing.
+    bit_5_assessment = Bad
+    bit_6_description = The backscatter profile has invalid values below the valid range, data value set to missing.
+    bit_6_assessment = Bad
+    bit_7_description = The magnitude of the w peak and the distance to the reference height is not valid, data value set to missing.
+    bit_7_assessment = Bad
+    bit_8_description = The first wavelet is not valid, data value set to missing.
+    bit_8_assessment = Bad
+    bit_9_description = The Haar wavelet did not succeed, data value set to missing.
+    bit_9_assessment = Bad
+    bit_10_description = The algorithm failed, data value set to missing.
+    bit_10_assessment = Bad
+    bit_11_description = Data value not available in input file; data value set to missing value in output file.
+    bit_11_assessment = Bad
+
+pblhtbeml_rf_cl(time):float*
+    long_name = Predicted planetary boundary layer height using random forest classifier machine learning algorithm
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    algorithm = Random Forest Classifier
+    source = pbl_height_ceil pbl_height_thermo pbl_height_mpl pbl_height_dl first_cbh up_short_hemisp up_long_hemisp monin_obukov_length wdir_vec_mean wspd_vec_mean ecor_tke ecor_ustar rh_mean temp_mean pbl_regime_tropoe
+
+pblhtbeml_rf(time):float*
+    long_name = Predicted planetary boundary layer height using random forest regressor machine learning algorithm
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    algorithm = Random Forest
+    source = pbl_height_ceil pbl_height_thermo pbl_height_mpl pbl_height_dl first_cbh up_short_hemisp up_long_hemisp monin_obukov_length wdir_vec_mean wspd_vec_mean ecor_tke ecor_ustar rh_mean temp_mean pbl_regime_tropoe
+
+pblhtbeml_lightgbm(time):float*
+    long_name = Predicted planetary boundary layer height using LightGBM regressor machine learning algorithm
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    algorithm = Light Gradient-Boosting Machine
+    source = pbl_height_ceil pbl_height_thermo pbl_height_mpl pbl_height_dl first_cbh up_short_hemisp up_long_hemisp monin_obukov_length wdir_vec_mean wspd_vec_mean ecor_tke ecor_ustar rh_mean temp_mean pbl_regime_tropoe
+
+first_cbh(time):float
+    long_name = Lowest cloud base height detected
+    units = m
+    valid_min:float = 0
+    valid_max:float
+    missing_value:float = -9999
+    source = ceil.b1:first_cbh
+
+up_short_hemisp(time):float
+    long_name = Upwelling Shortwave Hemispheric Irradiance
+    units = W/m^2
+    missing_value:float = -9999
+    standard_name = surface_upwelling_shortwave_flux_in_air
+    source = qcrad1long.c2:up_short_hemisp qcrad1long.c1:up_short_hemisp
+
+up_long_hemisp(time):float
+    long_name = Upwelling (10 meter) Longwave Hemispheric Irradiance
+    units = W/m^2
+    missing_value:float = -9999
+    standard_name = surface_upwelling_longwave_flux_in_air
+    source = qcrad1long.c2:up_long_hemisp qcrad1long.c1:up_long_hemisp
+
+temp_mean(time):float
+    long_name = Temperature mean
+    units = degC
+    valid_min:float = -40
+    valid_max:float = 50
+    valid_delta:float = 20
+    missing_value:float = -9999
+    standard_name = air_temperature
+    source = met.b1:temp_mean
+
+rh_mean(time):float
+    long_name = Relative humidity mean
+    units = %
+    valid_min:float = -2
+    valid_max:float = 104
+    valid_delta:float = 30
+    missing_value:float = -9999
+    standard_name = relative_humidity
+    source = met.b1:rh_mean
+
+wspd_vec_mean(time):float
+    long_name = Wind speed vector mean
+    units = m/s
+    valid_min:float = 0
+    valid_max:float = 60
+    valid_delta:float = 20
+    missing_value:float = -9999
+    source = met.b1:wspd_vec_mean
+
+wdir_vec_mean(time):float
+    long_name = Wind direction vector mean
+    units = degree
+    valid_min:float = 0
+    valid_max:float = 360
+    missing_value:float = -9999
+    standard_name = wind_from_direction
+    source = met.b1:wdir_vec_mean
+
+ecor_tke(time):float
+    long_name = Turbulence kinetic energy from eddy correlation system
+    units = m^2/s^2
+    missing_value:float = -9999
+    source = dlprofwstats4news.c1:ecor_tke
+
+ecor_ustar(time):float
+    long_name = Friction velocity from eddy correlation system
+    units = m/s
+    missing_value:float = -9999
+    source = dlprofwstats4news.c1:ecor_ustar
+
+bl_height_1(time):float
+    long_name = First boundary layer height candidate
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    source = ceilpblht.a0:bl_height_1
+
+bl_height_2(time):float
+    long_name = Second boundary layer height candidate
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    source = ceilpblht.a0:bl_height_2
+
+bl_height_3(time):float
+    long_name = Third boundary layer height candidate
+    units = m
+    missing_value:float = -9999
+    standard_name = atmosphere_boundary_layer_thickness
+    source = ceilpblht.a0:bl_height_3
+
+monin_obukov_length(time):float
+    long_name = Monin-Obukov length
+    units = m
+    missing_value:float = -9999
+    source = co2flx25m.b1:monin_obukov_length
+
+pbl_regime_tropoe(time):int
+    long_name = The regime type determined from theta
+    units = 1
+    missing_value:int = -9999
+    source = tropoe.c1:theta
+    flag_values:int = 0, 1, 2
+    flag_meanings = neutral_boundary_layer stable_boundary_layer convective_boundary_layer
+    flag_0_description = Neutral boundary layer
+    flag_1_description = Stable boundary layer
+    flag_2_description = Convective boundary layer
+
+lat():float
+    long_name = North latitude
+    units = degree_N
+    valid_min:float = -90
+    valid_max:float = 90
+    standard_name = latitude
+
+lon():float
+    long_name = East longitude
+    units = degree_E
+    valid_min:float = -180
+    valid_max:float = 180
+    standard_name = longitude
+
+alt():float
+    long_name = Altitude above mean sea level
+    units = m
+    standard_name = altitude
+
+  command_line
+  Conventions = ARM-1.3
+  process_version
+  dod_version
+  rf_model_version = sklearn 1.4.2
+  rfc_model_version = sklearn 1.4.2
+  lightgbm_model_version = 4.6.0
+  ml_training_data = Training data included planetary boundary layer height (pblht) derived from these inputs - pblhtsonde, pblhtmpl, pblhtdl, ceilpblht, pblhtthermo. The Thermo VAP derives pblht from raman lidar and atmospheric emitted radiance interferometer temperature profiles. See technical report for more detail.
+  ml_evaluation = Linear correlation coefficient (R), the root-mean-square error (RMSE), and the mean absolute error (MAE) were used to evaluate the model results.
+  ml_algorithm_reference = Best estimate of the planetary boundary layer height from multiple remote sensing measurements (https://doi.org/10.5194/amt-18-3453-2025)
+  input_datastreams
+  site_id
+  platform_id
+  facility_id
+  data_level
+  location_description
+  datastream
+  doi = 10.5439/2575083
+  history

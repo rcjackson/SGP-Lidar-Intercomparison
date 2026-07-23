@@ -47,6 +47,7 @@ ALL_INSTRUMENTS = [
     "dlwindstat",
     "dlwind",
     "interpolatedsonde",
+    "pblhtbeml",
 ]
 
 # ---------------------------------------------------------------------------
